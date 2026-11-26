@@ -40,16 +40,16 @@ st.markdown(
             letter-spacing: -0.02em;
         }
         div[data-testid="stVerticalBlockBorderWrapper"] {
-            background-color: rgba(17, 24, 39, 0.82);
-            border: 1.5px solid rgba(99, 155, 255, 0.45) !important;
+            background-color: #FFFFFF;
+            border: 1.5px solid rgba(37, 99, 235, 0.22) !important;
             border-radius: 14px;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(59, 130, 246, 0.08);
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(37, 99, 235, 0.04);
         }
         /* Accent the very first bordered container on the page (the executive header) */
         div[data-testid="stVerticalBlock"] > div[data-testid="stVerticalBlockBorderWrapper"]:first-child {
-            border: 2px solid rgba(99, 155, 255, 0.7) !important;
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.97) 0%, rgba(30, 41, 59, 0.95) 100%) !important;
-            box-shadow: 0 6px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(59, 130, 246, 0.18), inset 0 1px 0 rgba(255,255,255,0.05);
+            border: 2px solid rgba(29, 78, 216, 0.45) !important;
+            background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%) !important;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(37, 99, 235, 0.10);
         }
         button[data-baseweb="tab"] {
             font-weight: 600;
@@ -61,40 +61,40 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# Unified Plotly Dark Theme (used strictly for specialized visuals: Sunburst, Gauge, Funnel)
+# Unified Plotly Light Theme (used strictly for specialized visuals: Sunburst, Gauge, Funnel)
 CHART_THEME = dict(
-    template="plotly_dark",
+    template="plotly_white",
     paper_bgcolor="rgba(0,0,0,0)",
     plot_bgcolor="rgba(0,0,0,0)",
     margin=dict(l=10, r=10, t=28, b=10),
-    font=dict(size=12, color="#E5E7EB"),
+    font=dict(size=12, color="#0F172A"),
 )
 
-# Unified Matplotlib Dark Palette matching .streamlit/config.toml
+# Unified Matplotlib Light Palette matching .streamlit/config.toml
 MPL_PALETTE = {
-    "bg": "#111827",
-    "text": "#F3F4F6",
-    "muted": "#9CA3AF",
-    "grid": "#334155",
-    "blue": "#3B82F6",
-    "cyan": "#06B6D4",
-    "emerald": "#10B981",
-    "amber": "#F59E0B",
-    "rose": "#F43F5E",
+    "bg": "#FFFFFF",
+    "text": "#0F172A",
+    "muted": "#475569",
+    "grid": "#E2E8F0",
+    "blue": "#2563EB",
+    "cyan": "#0891B2",
+    "emerald": "#059669",
+    "amber": "#D97706",
+    "rose": "#E11D48",
 }
 
 
 def apply_mpl_dark_style(fig: plt.Figure, ax: plt.Axes) -> None:
-    """Applies cohesive dark-mode styling and clean spines to Matplotlib axes."""
+    """Applies cohesive light-mode styling and clean spines to Matplotlib axes."""
     fig.patch.set_alpha(0.0)
-    ax.set_facecolor((0.067, 0.094, 0.153, 0.35))
+    ax.set_facecolor((0.973, 0.980, 0.988, 0.7))
     ax.tick_params(colors=MPL_PALETTE["muted"], labelsize=9)
     ax.xaxis.label.set_color(MPL_PALETTE["text"])
     ax.yaxis.label.set_color(MPL_PALETTE["text"])
     for spine in ("top", "right"):
         ax.spines[spine].set_visible(False)
     for spine in ("bottom", "left"):
-        ax.spines[spine].set_color((0.58, 0.64, 0.72, 0.3))
+        ax.spines[spine].set_color((0.39, 0.45, 0.55, 0.35))
 
 
 def render_mpl_chart(fig: plt.Figure) -> None:
@@ -107,30 +107,30 @@ def render_mpl_chart(fig: plt.Figure) -> None:
 
 
 def style_altair_chart(chart: alt.Chart, height: int = 330) -> alt.Chart:
-    """Applies unified dark theme and clean typography to Altair Vega-Lite charts."""
+    """Applies unified light theme and clean typography to Altair Vega-Lite charts."""
     return (
         chart.properties(height=height)
         .configure(background="transparent")
         .configure_view(stroke=None)
         .configure_axis(
-            labelColor="#CBD5E1",
-            titleColor="#E2E8F0",
-            gridColor="rgba(148, 163, 184, 0.14)",
-            domainColor="rgba(148, 163, 184, 0.3)",
-            tickColor="rgba(148, 163, 184, 0.3)",
+            labelColor="#334155",
+            titleColor="#0F172A",
+            gridColor="rgba(148, 163, 184, 0.28)",
+            domainColor="rgba(100, 116, 139, 0.45)",
+            tickColor="rgba(100, 116, 139, 0.45)",
             labelFontSize=11,
             titleFontSize=12,
         )
         .configure_legend(
-            labelColor="#E2E8F0",
-            titleColor="#94A3B8",
+            labelColor="#1E293B",
+            titleColor="#475569",
             labelFontSize=11,
             titleFontSize=11,
         )
     )
 
 
-def _round_corners_rgba(img: Image.Image, radius: int, dark_bg: bool = True) -> str:
+def _round_corners_rgba(img: Image.Image, radius: int, dark_bg: bool = False) -> str:
     """Rounds image corners, optionally compositing on dark background, returns inline PNG data URI."""
     rgba = img.convert("RGBA")
     # Composite the logo onto the dark header background so the white JPEG bg blends seamlessly
@@ -372,9 +372,9 @@ def build_efficiency_gauge(efficiency_score: float) -> go.Figure:
             gauge={
                 "axis": {"range": [0, 100], "tickwidth": 1},
                 "bar": {"color": bar_color, "thickness": 0.3},
-                "bgcolor": "rgba(15, 23, 42, 0.4)",
+                "bgcolor": "rgba(241, 245, 249, 0.85)",
                 "borderwidth": 1,
-                "bordercolor": "rgba(148, 163, 184, 0.25)",
+                "bordercolor": "rgba(148, 163, 184, 0.4)",
                 "steps": [
                     {"range": [0, 40], "color": "rgba(244, 63, 94, 0.22)"},
                     {"range": [40, 75], "color": "rgba(245, 158, 11, 0.22)"},
@@ -565,7 +565,7 @@ st.markdown(
         margin-bottom: -2px;
         font-size: 0.72rem; font-weight: 600;
         letter-spacing: 0.08em; color: #bfdbfe;
-        border: 2px solid rgba(99,155,255,0.7);
+        border: 2px solid rgba(29, 78, 216, 0.45);
         border-bottom: none;
     ">
         🎓 &nbsp; CHRIST (Deemed to be University) — Official Campus Mobility Dashboard &nbsp;|&nbsp;
@@ -596,7 +596,7 @@ with st.container(border=True):
     with h_title:
         st.markdown(
             "<h1 style='margin:0;padding:0;font-size:2.1rem;font-weight:800;"
-            "background:linear-gradient(90deg,#93c5fd,#60a5fa,#3b82f6);-webkit-background-clip:text;"
+            "background:linear-gradient(90deg,#1E3A8A,#1D4ED8,#2563EB);-webkit-background-clip:text;"
             "-webkit-text-fill-color:transparent;'>ChristCommute Pool</h1>",
             unsafe_allow_html=True,
         )
@@ -857,7 +857,7 @@ with tab_traffic:
         # Subtle cell gridlines
         ax3.set_xticks(np.arange(-0.5, len(heat_pivot.columns), 1), minor=True)
         ax3.set_yticks(np.arange(-0.5, len(heat_pivot.index), 1), minor=True)
-        ax3.grid(which="minor", color="#0B0F19", linestyle="-", linewidth=1.6)
+        ax3.grid(which="minor", color="#FFFFFF", linestyle="-", linewidth=1.6)
         ax3.tick_params(which="minor", bottom=False, left=False)
 
         vmax = max(float(data_mat.max()), 1.0)
@@ -866,7 +866,7 @@ with tab_traffic:
                 val = int(round(data_mat[i, j]))
                 is_peak = std_val > 0 and data_mat[i, j] >= peak_threshold and val > 0
                 label = f"{val}★" if is_peak else f"{val}"
-                txt_color = "#0F172A" if data_mat[i, j] > vmax * 0.55 else "#F8FAFC"
+                txt_color = "#FFFFFF" if data_mat[i, j] > vmax * 0.55 else "#0F172A"
                 ax3.text(
                     j,
                     i,
@@ -965,9 +965,9 @@ with tab_econ:
                 widths=0.44,
                 patch_artist=True,
                 showfliers=False,
-                medianprops=dict(color="#F8FAFC", linewidth=2.2),
-                whiskerprops=dict(color="#94A3B8", linewidth=1.2),
-                capprops=dict(color="#94A3B8", linewidth=1.2),
+                medianprops=dict(color="#0F172A", linewidth=2.2),
+                whiskerprops=dict(color="#64748B", linewidth=1.2),
+                capprops=dict(color="#64748B", linewidth=1.2),
             )
             rng = np.random.default_rng(42)
             for idx, (patch, vals, col) in enumerate(zip(bp["boxes"], box_data, mode_colors), start=1):
@@ -1284,7 +1284,7 @@ with tab_demo:
                 labeldistance=1.12,
                 startangle=90,
                 colors=dept_colors,
-                wedgeprops=dict(width=0.42, edgecolor="#111827", linewidth=2.4),
+                wedgeprops=dict(width=0.42, edgecolor="#FFFFFF", linewidth=2.4),
                 textprops=dict(color=MPL_PALETTE["text"], fontsize=8.8),
             )
             for autotext in autotexts:
