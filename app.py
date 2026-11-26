@@ -595,9 +595,8 @@ with st.container(border=True):
 
     with h_title:
         st.markdown(
-            "<h1 style='margin:0;padding:0;font-size:2.1rem;font-weight:800;"
-            "background:linear-gradient(90deg,#1E3A8A,#1D4ED8,#2563EB);-webkit-background-clip:text;"
-            "-webkit-text-fill-color:transparent;'>ChristCommute Pool</h1>",
+            "<h1 style='margin:0;padding:0;font-size:2.1rem;font-weight:800;color:#1E3A8A;'>"
+            "ChristCommute Pool</h1>",
             unsafe_allow_html=True,
         )
         st.caption(
